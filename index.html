@@ -69,15 +69,6 @@
     font-weight:600; font-size:0.9rem; text-decoration:none; white-space:nowrap;
   }
   .menu-toggle{display:none; background:none; border:none; color:var(--sand); font-size:1.6rem; cursor:pointer;}
-  .lang-toggle{
-    font-family:var(--mono); font-size:0.8rem; font-weight:700; letter-spacing:0.04em;
-    background:transparent; color:var(--sand); border:1.5px solid rgba(246,238,220,0.45);
-    border-radius:999px; padding:6px 13px; cursor:pointer; margin-left:6px;
-  }
-  .lang-toggle:hover{background:rgba(246,238,220,0.1);}
-  @media (max-width:860px){
-    .lang-toggle{margin:16px 24px; align-self:flex-start;}
-  }
 
   @media (max-width: 860px){
     nav.links{
@@ -171,6 +162,13 @@
     transition: transform .2s ease, box-shadow .2s ease;
   }
   .card:hover{transform:translateY(-4px); box-shadow:0 18px 34px -18px rgba(19,50,38,0.35);}
+  .card-clickable{cursor:pointer;}
+  .card-clickable:focus-visible{outline:2px solid var(--ocean); outline-offset:3px;}
+  .card-cta{
+    font-family:var(--body); font-size:0.85rem; font-weight:600; color:var(--ocean-2);
+    margin-top:2px;
+  }
+  .card-clickable:hover .card-cta{color:var(--sunset);}
   .card-icon{
     width:52px; height:52px; border-radius:14px;
     display:flex; align-items:center; justify-content:center;
@@ -205,12 +203,12 @@
   .gallery-section .section-head h2{color:var(--sand);}
   .gallery-section .section-head p{color:rgba(246,238,220,0.8);}
   .gallery-grid{
-    display:grid; grid-template-columns:repeat(3,1fr); grid-auto-rows:180px; gap:14px;
+    display:grid; grid-template-columns:repeat(4,1fr); grid-auto-rows:140px; gap:14px;
   }
-  .gallery-grid > *:nth-child(1){grid-column:span 2; grid-row:span 2;}
+  .gallery-grid > div:nth-child(1){grid-column:span 2; grid-row:span 2;}
   @media (max-width:760px){
-    .gallery-grid{grid-template-columns:repeat(2,1fr); grid-auto-rows:150px;}
-    .gallery-grid > *:nth-child(1){grid-column:span 2; grid-row:span 1;}
+    .gallery-grid{grid-template-columns:repeat(2,1fr); grid-auto-rows:120px;}
+    .gallery-grid > div:nth-child(1){grid-column:span 2; grid-row:span 1;}
   }
   .ph{
     border-radius:14px; display:flex; align-items:center; justify-content:center;
@@ -220,65 +218,10 @@
   }
   .ph span{font-family:var(--mono); font-size:0.72rem; color:rgba(246,238,220,0.65); line-height:1.5;}
   .ph.photo{
-    border:none; padding:0; overflow:hidden; position:relative;
-    cursor:zoom-in;
+    border:none; padding:0; overflow:hidden;
   }
   .ph.photo img{
     width:100%; height:100%; object-fit:cover; display:block;
-    transition: transform .35s ease, filter .35s ease;
-  }
-  .ph.photo:hover img{ transform:scale(1.06); }
-  .ph.photo::after{
-    content:"";
-    position:absolute; inset:0;
-    background:linear-gradient(0deg, rgba(19,50,38,0.55) 0%, rgba(19,50,38,0) 45%);
-    opacity:0; transition:opacity .3s ease;
-    pointer-events:none;
-  }
-  .ph.photo:hover::after{ opacity:1; }
-  .ph.photo .zoom-icon{
-    position:absolute; right:10px; bottom:10px;
-    width:30px; height:30px; border-radius:50%;
-    background:rgba(20,32,26,0.55); backdrop-filter:blur(2px);
-    display:flex; align-items:center; justify-content:center;
-    opacity:0; transform:scale(.8); transition:all .25s ease;
-  }
-  .ph.photo:hover .zoom-icon{ opacity:1; transform:scale(1); }
-  .ph.photo .zoom-icon svg{width:15px; height:15px; stroke:var(--sand);}
-
-  /* Lightbox */
-  .lightbox{
-    position:fixed; inset:0; z-index:200;
-    background:rgba(10,18,14,0.92);
-    display:flex; align-items:center; justify-content:center;
-    padding:5vh 5vw;
-    opacity:0; visibility:hidden;
-    transition:opacity .25s ease;
-  }
-  .lightbox.open{opacity:1; visibility:visible;}
-  .lightbox img{
-    max-width:100%; max-height:88vh; border-radius:10px;
-    box-shadow:0 30px 70px -20px rgba(0,0,0,0.6);
-  }
-  .lightbox-close{
-    position:absolute; top:22px; right:26px;
-    width:42px; height:42px; border-radius:50%;
-    background:rgba(246,238,220,0.12); border:1px solid rgba(246,238,220,0.3);
-    color:var(--sand); font-size:1.4rem; cursor:pointer;
-    display:flex; align-items:center; justify-content:center;
-  }
-  .lightbox-nav{
-    position:absolute; top:50%; transform:translateY(-50%);
-    width:46px; height:46px; border-radius:50%;
-    background:rgba(246,238,220,0.12); border:1px solid rgba(246,238,220,0.3);
-    color:var(--sand); font-size:1.3rem; cursor:pointer;
-    display:flex; align-items:center; justify-content:center;
-  }
-  .lightbox-prev{left:18px;}
-  .lightbox-next{right:18px;}
-  @media (max-width:640px){
-    .lightbox-nav{width:38px; height:38px; font-size:1.1rem;}
-    .lightbox-close{width:36px; height:36px; top:14px; right:14px;}
   }
 
   /* ---------- BOOKING / CONTACT ---------- */
@@ -340,12 +283,11 @@
     </a>
     <button class="menu-toggle" aria-label="Abrir menú" onclick="document.querySelector('.links').classList.toggle('open')">☰</button>
     <nav class="links">
-      <a href="#servicios" id="nav-servicios">Servicios</a>
-      <a href="#como-reservar" id="nav-como">Cómo reservar</a>
-      <a href="#galeria" id="nav-galeria">Galería</a>
-      <a href="#nosotros" id="nav-nosotros">Nosotros</a>
-      <a href="#reservar" class="nav-cta" id="nav-reservar">Reservar</a>
-      <button type="button" id="langToggle" class="lang-toggle" aria-label="Cambiar idioma / Switch language">EN</button>
+      <a href="#servicios">Servicios</a>
+      <a href="#como-reservar">Cómo reservar</a>
+      <a href="#galeria">Galería</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#reservar" class="nav-cta">Reservar</a>
     </nav>
   </div>
 </header>
@@ -353,12 +295,12 @@
 <section class="hero" id="top">
   <div class="container hero-inner">
     <div>
-      <span class="eyebrow" id="hero-eyebrow">Playa Hermosa de Cóbano · Costa Rica</span>
-      <h1 id="hero-title">Surf, selva y aventura<br><em>al ritmo del mono</em></h1>
-      <p class="lede" id="hero-lede">Renta tu tabla, quédate en nuestro hostel, súbete a un ATV o vive un tour en ATV o a caballo. Reservas en línea, pagas cuando llegas.</p>
+      <span class="eyebrow">Playa Hermosa de Cóbano · Costa Rica</span>
+      <h1>Surf, selva y aventura<br><em>al ritmo del mono</em></h1>
+      <p class="lede">Renta tu tabla, quédate en nuestro hostel, súbete a un ATV o vive un tour en ATV o a caballo. Reservas en línea, pagas cuando llegas.</p>
       <div class="hero-ctas">
-        <a href="#reservar" class="btn btn-primary" id="hero-cta1">Reservar ahora</a>
-        <a href="#servicios" class="btn btn-ghost" id="hero-cta2">Ver servicios</a>
+        <a href="#reservar" class="btn btn-primary">Reservar ahora</a>
+        <a href="#servicios" class="btn btn-ghost">Ver servicios</a>
       </div>
     </div>
     <div class="hero-art" aria-hidden="true">
@@ -395,38 +337,41 @@
 <section class="section services-section" id="servicios">
   <div class="container">
     <div class="section-head">
-      <span class="stamp" id="serv-stamp">· Nuestros servicios ·</span>
-      <h2 id="serv-title">Todo lo que necesitas para tu aventura</h2>
-      <p id="serv-sub">Cuatro formas de disfrutar la costa — elige una o combínalas todas.</p>
+      <span class="stamp">· Nuestros servicios ·</span>
+      <h2>Todo lo que necesitas para tu aventura</h2>
+      <p>Cuatro formas de disfrutar la costa — elige una o combínalas todas.</p>
     </div>
     <div class="services-grid">
 
-      <div class="card">
+      <div class="card card-clickable" onclick="selectService('Renta de tabla')" role="button" tabindex="0" onkeypress="if(event.key==='Enter')selectService('Renta de tabla')">
         <div class="card-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="12" rx="3.4" ry="10"/></svg>
         </div>
-        <h3 id="card1-title">Renta de tablas</h3>
-        <p id="card1-desc">Tablas para todo nivel, desde principiantes hasta expertos. Elige tu tamaño y llévatela por el día o la semana.</p>
-        <span class="price-tag" id="card1-price">$20/día</span>
+        <h3>Renta de tablas</h3>
+        <p>Tablas para todo nivel, desde principiantes hasta expertos. Elige tu tamaño y llévatela por el día o la semana.</p>
+        <span class="price-tag">$20/día</span>
+        <span class="card-cta">Reservar esto →</span>
       </div>
 
-      <div class="card">
+      <div class="card card-clickable" onclick="selectService('Clases de surf')" role="button" tabindex="0" onkeypress="if(event.key==='Enter')selectService('Clases de surf')">
         <div class="card-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4"/><path d="M12 21c4-2 7-6 7-11a7 7 0 00-14 0c0 5 3 9 7 11z"/><circle cx="12" cy="10" r="1.6"/></svg>
         </div>
-        <h3 id="card2-title">Clases de surf</h3>
-        <p id="card2-desc">Aprende con instructores locales que conocen cada ola de esta playa. Ideal para principiantes.</p>
+        <h3>Clases de surf</h3>
+        <p>Aprende con instructores locales que conocen cada ola de esta playa. Ideal para principiantes.</p>
         <span class="price-tag">$80</span>
+        <span class="card-cta">Reservar esto →</span>
       </div>
 
 
-      <div class="card">
+      <div class="card card-clickable" onclick="selectService('Renta de ATV')" role="button" tabindex="0" onkeypress="if(event.key==='Enter')selectService('Renta de ATV')">
         <div class="card-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="17" r="2.4"/><circle cx="18" cy="17" r="2.4"/><path d="M4 17h1l2-7h8l3 5h2"/></svg>
         </div>
-        <h3 id="card3-title">Renta de ATV</h3>
-        <p id="card3-desc">ATV por horas o por día para explorar senderos y playas por tu cuenta, a tu propio ritmo.</p>
-        <span class="price-tag" id="card3-price">$90/día</span>
+        <h3>Renta de ATV</h3>
+        <p>ATV por horas o por día para explorar senderos y playas por tu cuenta, a tu propio ritmo.</p>
+        <span class="price-tag">$90/día</span>
+        <span class="card-cta">Reservar esto →</span>
       </div>
 
     </div>
@@ -436,25 +381,25 @@
 <section class="section how-section" id="como-reservar">
   <div class="container">
     <div class="section-head">
-      <span class="stamp" id="how-stamp">· Cómo funciona ·</span>
-      <h2 id="how-title">Reservar es simple</h2>
-      <p id="how-sub">Sin pagos en línea, sin complicaciones. Confirmas tu espacio y pagas cuando llegas.</p>
+      <span class="stamp">· Cómo funciona ·</span>
+      <h2>Reservar es simple</h2>
+      <p>Sin pagos en línea, sin complicaciones. Confirmas tu espacio y pagas cuando llegas.</p>
     </div>
     <div class="how-grid">
       <div class="how-step">
         <span class="how-num">1</span>
-        <h3 id="step1-title">Elige tu servicio</h3>
-        <p id="step1-desc">Tabla, cuarto, ATV o tour — revisa las fechas disponibles.</p>
+        <h3>Elige tu servicio</h3>
+        <p>Tabla, cuarto, ATV o tour — revisa las fechas disponibles.</p>
       </div>
       <div class="how-step">
         <span class="how-num">2</span>
-        <h3 id="step2-title">Escríbenos</h3>
-        <p id="step2-desc">Envía el formulario o escríbenos por WhatsApp con tu fecha y lo que necesitas.</p>
+        <h3>Escríbenos</h3>
+        <p>Envía el formulario o escríbenos por WhatsApp con tu fecha y lo que necesitas.</p>
       </div>
       <div class="how-step">
         <span class="how-num">3</span>
-        <h3 id="step3-title">Paga al llegar</h3>
-        <p id="step3-desc">Confirmamos tu reserva y pagas directamente cuando llegues con nosotros.</p>
+        <h3>Paga al llegar</h3>
+        <p>Confirmamos tu reserva y pagas directamente cuando llegues con nosotros.</p>
       </div>
     </div>
   </div>
@@ -463,35 +408,25 @@
 <section class="section gallery-section" id="galeria">
   <div class="container">
     <div class="section-head">
-      <span class="stamp" id="gal-stamp">· Galería ·</span>
-      <h2 id="gal-title">Así se vive Happy Monkey Surf</h2>
-      <p id="gal-sub">Fotos reales de nuestra playa — haz clic en cualquiera para verla en grande.</p>
+      <span class="stamp">· Galería ·</span>
+      <h2>Así se vive Happy Monkey Surf</h2>
+      <p>Espacio reservado para tus fotos reales — súbelas cuando estén listas.</p>
     </div>
-    <div class="gallery-grid" id="galleryGrid">
-      <div class="ph photo" data-full="surf-air.jpg"><img src="surf-air.jpg" id="img1" alt="Surfista haciendo un aéreo sobre una ola en Happy Monkey Surf" loading="lazy"><span class="zoom-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span></div>
-      <div class="ph photo" data-full="surf-cutback.jpg"><img src="surf-cutback.jpg" id="img2" alt="Clase de surf, giro con abanico de agua" loading="lazy"><span class="zoom-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span></div>
-      <div class="ph photo" data-full="surf-wave.jpg"><img src="surf-wave.jpg" id="img3" alt="Surfista bajando una ola grande en Playa Hermosa de Cóbano" loading="lazy"><span class="zoom-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span></div>
-      <div class="ph photo" data-full="surf-barrel.jpg"><img src="surf-barrel.jpg" id="img4" alt="Surfista en un tubo perfecto en Happy Monkey Surf" loading="lazy"><span class="zoom-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span></div>
-      <div class="ph photo" data-full="surf-barrel2.jpg"><img src="surf-barrel2.jpg" id="img5" alt="Surfista dentro del tubo de una ola turquesa" loading="lazy"><span class="zoom-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span></div>
-      <div class="ph"><span id="gal-atv">ATV</span></div>
+    <div class="gallery-grid">
+      <div class="ph photo"><img src="surf-barrel.jpg" alt="Surfista en un tubo perfecto en Happy Monkey Surf" loading="lazy"></div>
+      <div class="ph photo"><img src="surf-cutback.jpg" alt="Clase de surf, giro con abanico de agua" loading="lazy"></div>
+      <div class="ph"><span>ATV</span></div>
+      <div class="ph"><span>Atardecer</span></div>
     </div>
   </div>
 </section>
 
-<!-- Lightbox -->
-<div class="lightbox" id="lightbox">
-  <button class="lightbox-close" id="lbClose" aria-label="Cerrar">✕</button>
-  <button class="lightbox-nav lightbox-prev" id="lbPrev" aria-label="Anterior">‹</button>
-  <img id="lbImg" src="" alt="">
-  <button class="lightbox-nav lightbox-next" id="lbNext" aria-label="Siguiente">›</button>
-</div>
-
 <section class="section how-section" id="nosotros" style="background:var(--sand-2);">
   <div class="container">
     <div class="section-head">
-      <span class="stamp" id="about-stamp">· Nuestra historia ·</span>
-      <h2 id="about-title">Una familia de la zona, más de 30 años</h2>
-      <p id="about-desc">Happy Monkey Surf lo llevamos nosotros mismos: una familia que ha vivido en Playa Hermosa de Cóbano por más de tres décadas. Conocemos cada ola, cada sendero y cada rincón de esta costa — y queremos compartirlo contigo. Las clases de surf las da directamente nuestro instructor, parte de la familia, con años de experiencia surfeando estas mismas olas.</p>
+      <span class="stamp">· Nuestra historia ·</span>
+      <h2>Una familia de la zona, más de 30 años</h2>
+      <p>Happy Monkey Surf lo llevamos nosotros mismos: una familia que ha vivido en Playa Hermosa de Cóbano por más de tres décadas. Conocemos cada ola, cada sendero y cada rincón de esta costa — y queremos compartirlo contigo. Las clases de surf las da directamente nuestro instructor, parte de la familia, con años de experiencia surfeando estas mismas olas.</p>
     </div>
   </div>
 </section>
@@ -499,43 +434,43 @@
 <section class="section booking-section" id="reservar">
   <div class="container booking-wrap">
     <div class="booking-copy">
-      <span class="stamp" id="book-stamp">· Reserva tu espacio ·</span>
-      <h2 id="book-title">Cuéntanos qué necesitas</h2>
-      <p id="book-sub">Escríbenos directo por WhatsApp o llena el formulario y te respondemos lo antes posible para confirmar tu fecha.</p>
+      <span class="stamp">· Reserva tu espacio ·</span>
+      <h2>Cuéntanos qué necesitas</h2>
+      <p>Escríbenos directo por WhatsApp o llena el formulario y te respondemos lo antes posible para confirmar tu fecha.</p>
       <a class="whatsapp-btn" href="https://wa.me/50686691276" target="_blank" rel="noopener">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15L2 22l5.2-1.4A10 10 0 1012 2zm0 18a8 8 0 01-4.1-1.1l-.3-.2-3.1.8.8-3-.2-.3A8 8 0 1112 20zm4.4-5.9c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.7.8-.8.9-.1.2-.3.2-.6.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.4.1-.5.1-.1.2-.3.4-.4.1-.1.2-.3.3-.4.1-.2 0-.4 0-.5 0-.1-.6-1.5-.8-2-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.2-.9.9-.9 2.2s1 2.5 1.1 2.7c.1.2 2 3 4.8 4.2.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
-        <span id="book-wa">Escribir por WhatsApp</span>
+        Escribir por WhatsApp
       </a>
       <div class="contact-details">
-        <span><b id="book-loc-label">Ubicación:</b> Playa Hermosa de Cóbano, Puntarenas, Costa Rica</span>
-        <span><b id="book-mail-label">Correo:</b> reservas@happymonkeysurf.com</span>
-        <span><b id="book-hours-label">Horario de atención:</b> <span id="book-hours-value">7:00 a.m. – 7:00 p.m.</span></span>
+        <span><b>Ubicación:</b> Playa Hermosa de Cóbano, Puntarenas, Costa Rica</span>
+        <span><b>Correo:</b> reservas@happymonkeysurf.com</span>
+        <span><b>Horario de atención:</b> 7:00 a.m. – 7:00 p.m.</span>
       </div>
     </div>
 
     <form class="book-form" id="bookForm">
       <div class="field">
-        <label for="nombre" id="label-nombre">Nombre</label>
+        <label for="nombre">Nombre</label>
         <input type="text" id="nombre" name="nombre" required>
       </div>
       <div class="field">
-        <label for="servicio" id="label-servicio">¿Qué te interesa?</label>
+        <label for="servicio">¿Qué te interesa?</label>
         <select id="servicio" name="servicio">
-          <option id="opt1">Clases de surf</option>
-          <option id="opt2">Renta de tabla</option>
-          <option id="opt3">Renta de ATV</option>
+          <option>Clases de surf</option>
+          <option>Renta de tabla</option>
+          <option>Renta de ATV</option>
         </select>
       </div>
       <div class="field">
-        <label for="fecha" id="label-fecha">Fecha deseada</label>
+        <label for="fecha">Fecha deseada</label>
         <input type="date" id="fecha" name="fecha">
       </div>
       <div class="field">
-        <label for="mensaje" id="label-mensaje">Mensaje (opcional)</label>
-        <textarea id="mensaje" name="mensaje" placeholder="Cuántas personas, cuántos días, etc." data-placeholder-en="Number of people, how many days, etc." data-placeholder-es="Cuántas personas, cuántos días, etc."></textarea>
+        <label for="mensaje">Mensaje (opcional)</label>
+        <textarea id="mensaje" name="mensaje" placeholder="Cuántas personas, cuántos días, etc."></textarea>
       </div>
-      <button type="submit" class="submit-btn" id="submit-btn">Enviar solicitud</button>
-      <p class="form-note" id="form-note">Te contactaremos por correo o WhatsApp para confirmar tu reserva.</p>
+      <button type="submit" class="submit-btn">Enviar solicitud</button>
+      <p class="form-note">Te contactaremos por correo o WhatsApp para confirmar tu reserva.</p>
     </form>
   </div>
 </section>
@@ -543,13 +478,22 @@
 <footer>
   <div class="container">
     <a href="#top" class="brand" style="color:var(--sand); font-size:1.1rem;">Happy Monkey Surf</a>
-    <p class="stamp" id="foot-loc">Playa Hermosa de Cóbano, Costa Rica</p>
-    <p><span id="foot-copy-prefix">©</span> <span id="year"></span> <span id="foot-copy-suffix">Happy Monkey Surf. Todos los derechos reservados.</span></p>
+    <p class="stamp">Playa Hermosa de Cóbano, Costa Rica</p>
+    <p>© <span id="year"></span> Happy Monkey Surf. Todos los derechos reservados.</p>
   </div>
 </footer>
 
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
+
+  function selectService(servicio){
+    const select = document.getElementById('servicio');
+    select.value = servicio;
+    document.getElementById('reservar').scrollIntoView({behavior:'smooth', block:'start'});
+    select.style.transition = 'box-shadow .3s ease';
+    select.style.boxShadow = '0 0 0 3px rgba(255,111,76,0.5)';
+    setTimeout(() => { select.style.boxShadow = 'none'; }, 1500);
+  }
 
   // Formulario: por ahora arma un mensaje de WhatsApp con los datos (sin backend necesario)
   document.getElementById('bookForm').addEventListener('submit', function(e){
@@ -562,135 +506,6 @@
     const url = `https://wa.me/50686691276?text=${encodeURIComponent(texto)}`;
     window.open(url, '_blank');
   });
-
-  // Interruptor de idioma ES / EN
-  (function(){
-    const translations = {
-      "nav-servicios": {es:"Servicios", en:"Services"},
-      "nav-como": {es:"Cómo reservar", en:"How to book"},
-      "nav-galeria": {es:"Galería", en:"Gallery"},
-      "nav-nosotros": {es:"Nosotros", en:"About us"},
-      "nav-reservar": {es:"Reservar", en:"Book now"},
-      "hero-eyebrow": {es:"Playa Hermosa de Cóbano · Costa Rica", en:"Playa Hermosa de Cóbano · Costa Rica"},
-      "hero-title": {es:"Surf, selva y aventura<br><em>al ritmo del mono</em>", en:"Surf, jungle and adventure<br><em>at monkey pace</em>", html:true},
-      "hero-lede": {es:"Renta tu tabla, quédate en nuestro hostel, súbete a un ATV o vive un tour en ATV o a caballo. Reservas en línea, pagas cuando llegas.", en:"Rent a board, stay at our hostel, ride an ATV, or take an ATV or horseback tour. Book online, pay when you arrive."},
-      "hero-cta1": {es:"Reservar ahora", en:"Book now"},
-      "hero-cta2": {es:"Ver servicios", en:"See services"},
-      "serv-stamp": {es:"· Nuestros servicios ·", en:"· Our services ·"},
-      "serv-title": {es:"Todo lo que necesitas para tu aventura", en:"Everything you need for your adventure"},
-      "serv-sub": {es:"Cuatro formas de disfrutar la costa — elige una o combínalas todas.", en:"Four ways to enjoy the coast — pick one or combine them all."},
-      "card1-title": {es:"Renta de tablas", en:"Board rental"},
-      "card1-desc": {es:"Tablas para todo nivel, desde principiantes hasta expertos. Elige tu tamaño y llévatela por el día o la semana.", en:"Boards for every level, from beginners to experts. Choose your size and take it for a day or a week."},
-      "card1-price": {es:"$20/día", en:"$20/day"},
-      "card2-title": {es:"Clases de surf", en:"Surf lessons"},
-      "card2-desc": {es:"Aprende con instructores locales que conocen cada ola de esta playa. Ideal para principiantes.", en:"Learn with local instructors who know every wave on this beach. Great for beginners."},
-      "card3-title": {es:"Renta de ATV", en:"ATV rental"},
-      "card3-desc": {es:"ATV por horas o por día para explorar senderos y playas por tu cuenta, a tu propio ritmo.", en:"ATV by the hour or day to explore trails and beaches on your own, at your own pace."},
-      "card3-price": {es:"$90/día", en:"$90/day"},
-      "how-stamp": {es:"· Cómo funciona ·", en:"· How it works ·"},
-      "how-title": {es:"Reservar es simple", en:"Booking is simple"},
-      "how-sub": {es:"Sin pagos en línea, sin complicaciones. Confirmas tu espacio y pagas cuando llegas.", en:"No online payments, no hassle. Confirm your spot and pay when you arrive."},
-      "step1-title": {es:"Elige tu servicio", en:"Choose your service"},
-      "step1-desc": {es:"Tabla, cuarto, ATV o tour — revisa las fechas disponibles.", en:"Board, room, ATV, or tour — check the available dates."},
-      "step2-title": {es:"Escríbenos", en:"Message us"},
-      "step2-desc": {es:"Envía el formulario o escríbenos por WhatsApp con tu fecha y lo que necesitas.", en:"Send the form or message us on WhatsApp with your date and what you need."},
-      "step3-title": {es:"Paga al llegar", en:"Pay on arrival"},
-      "step3-desc": {es:"Confirmamos tu reserva y pagas directamente cuando llegues con nosotros.", en:"We confirm your booking and you pay directly when you arrive."},
-      "gal-stamp": {es:"· Galería ·", en:"· Gallery ·"},
-      "gal-title": {es:"Así se vive Happy Monkey Surf", en:"This is Happy Monkey Surf"},
-      "gal-sub": {es:"Fotos reales de nuestra playa — haz clic en cualquiera para verla en grande.", en:"Real photos of our beach — click any of them to view it larger."},
-      "gal-atv": {es:"ATV", en:"ATV"},
-      "about-stamp": {es:"· Nuestra historia ·", en:"· Our story ·"},
-      "about-title": {es:"Una familia de la zona, más de 30 años", en:"A local family, 30+ years"},
-      "about-desc": {es:"Happy Monkey Surf lo llevamos nosotros mismos: una familia que ha vivido en Playa Hermosa de Cóbano por más de tres décadas. Conocemos cada ola, cada sendero y cada rincón de esta costa — y queremos compartirlo contigo. Las clases de surf las da directamente nuestro instructor, parte de la familia, con años de experiencia surfeando estas mismas olas.", en:"We run Happy Monkey Surf ourselves: a family that has lived in Playa Hermosa de Cóbano for more than three decades. We know every wave, every trail, and every corner of this coast — and we want to share it with you. Surf lessons are taught directly by our instructor, a family member with years of experience surfing these very waves."},
-      "book-stamp": {es:"· Reserva tu espacio ·", en:"· Book your spot ·"},
-      "book-title": {es:"Cuéntanos qué necesitas", en:"Tell us what you need"},
-      "book-sub": {es:"Escríbenos directo por WhatsApp o llena el formulario y te respondemos lo antes posible para confirmar tu fecha.", en:"Message us directly on WhatsApp or fill out the form and we'll reply as soon as possible to confirm your date."},
-      "book-wa": {es:"Escribir por WhatsApp", en:"Message us on WhatsApp"},
-      "book-loc-label": {es:"Ubicación:", en:"Location:"},
-      "book-mail-label": {es:"Correo:", en:"Email:"},
-      "book-hours-label": {es:"Horario de atención:", en:"Hours:"},
-      "book-hours-value": {es:"7:00 a.m. – 7:00 p.m.", en:"7:00 am – 7:00 pm"},
-      "label-nombre": {es:"Nombre", en:"Name"},
-      "label-servicio": {es:"¿Qué te interesa?", en:"What are you interested in?"},
-      "opt1": {es:"Clases de surf", en:"Surf lessons"},
-      "opt2": {es:"Renta de tabla", en:"Board rental"},
-      "opt3": {es:"Renta de ATV", en:"ATV rental"},
-      "label-fecha": {es:"Fecha deseada", en:"Preferred date"},
-      "label-mensaje": {es:"Mensaje (opcional)", en:"Message (optional)"},
-      "submit-btn": {es:"Enviar solicitud", en:"Send request"},
-      "form-note": {es:"Te contactaremos por correo o WhatsApp para confirmar tu reserva.", en:"We'll contact you by email or WhatsApp to confirm your booking."},
-      "foot-loc": {es:"Playa Hermosa de Cóbano, Costa Rica", en:"Playa Hermosa de Cóbano, Costa Rica"},
-      "foot-copy-prefix": {es:"©", en:"©"},
-      "foot-copy-suffix": {es:"Happy Monkey Surf. Todos los derechos reservados.", en:"Happy Monkey Surf. All rights reserved."}
-    };
-    const altTexts = {
-      "img1": {es:"Surfista haciendo un aéreo sobre una ola en Happy Monkey Surf", en:"Surfer doing an aerial over a wave at Happy Monkey Surf"},
-      "img2": {es:"Clase de surf, giro con abanico de agua", en:"Surf lesson, turn with a water fan spray"},
-      "img3": {es:"Surfista bajando una ola grande en Playa Hermosa de Cóbano", en:"Surfer dropping into a big wave at Playa Hermosa de Cóbano"},
-      "img4": {es:"Surfista en un tubo perfecto en Happy Monkey Surf", en:"Surfer in a perfect barrel at Happy Monkey Surf"},
-      "img5": {es:"Surfista dentro del tubo de una ola turquesa", en:"Surfer inside the barrel of a turquoise wave"}
-    };
-
-    let lang = localStorage.getItem ? (sessionStorage.getItem('hms-lang') || 'es') : 'es';
-
-    function applyLang(l){
-      lang = l;
-      Object.keys(translations).forEach(id => {
-        const el = document.getElementById(id);
-        if(!el) return;
-        const t = translations[id][l];
-        if(translations[id].html){ el.innerHTML = t; } else { el.textContent = t; }
-      });
-      Object.keys(altTexts).forEach(id => {
-        const el = document.getElementById(id);
-        if(el) el.alt = altTexts[id][l];
-      });
-      const textarea = document.getElementById('mensaje');
-      if(textarea) textarea.placeholder = textarea.getAttribute('data-placeholder-' + l);
-      document.documentElement.lang = l;
-      document.getElementById('langToggle').textContent = l === 'es' ? 'EN' : 'ES';
-      try{ sessionStorage.setItem('hms-lang', l); }catch(e){}
-    }
-
-    document.getElementById('langToggle').addEventListener('click', () => {
-      applyLang(lang === 'es' ? 'en' : 'es');
-    });
-
-    applyLang(lang);
-  })();
-
-  // Galería: lightbox para agrandar fotos
-  (function(){
-    const photos = Array.from(document.querySelectorAll('#galleryGrid .ph.photo'));
-    const lightbox = document.getElementById('lightbox');
-    const lbImg = document.getElementById('lbImg');
-    const lbClose = document.getElementById('lbClose');
-    const lbPrev = document.getElementById('lbPrev');
-    const lbNext = document.getElementById('lbNext');
-    let current = 0;
-
-    function openAt(i){
-      current = (i + photos.length) % photos.length;
-      const el = photos[current];
-      lbImg.src = el.dataset.full;
-      lbImg.alt = el.querySelector('img').alt;
-      lightbox.classList.add('open');
-    }
-    function close(){ lightbox.classList.remove('open'); }
-
-    photos.forEach((el, i) => el.addEventListener('click', () => openAt(i)));
-    lbClose.addEventListener('click', close);
-    lbPrev.addEventListener('click', () => openAt(current - 1));
-    lbNext.addEventListener('click', () => openAt(current + 1));
-    lightbox.addEventListener('click', (e) => { if(e.target === lightbox) close(); });
-    document.addEventListener('keydown', (e) => {
-      if(!lightbox.classList.contains('open')) return;
-      if(e.key === 'Escape') close();
-      if(e.key === 'ArrowLeft') openAt(current - 1);
-      if(e.key === 'ArrowRight') openAt(current + 1);
-    });
-  })();
 </script>
 
 </body>
