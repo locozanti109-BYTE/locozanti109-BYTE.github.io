@@ -98,7 +98,7 @@ header .btn{min-height:44px;padding:8px 18px;font-size:16px}
 .svc h3{font-size:25px}
 .svc .big{font-size:46px;margin-top:auto;padding-top:10px}
 @media(min-width:901px) and (max-width:1180px),(max-width:360px){.svc .big{font-size:36px}}
-.svc .big{white-space:nowrap}.svc .big small{font:600 17px Figtree,sans-serif}
+.svc .big{white-space:nowrap}.svc .big small{display:block;margin-top:6px}.svc .dep{font-size:15px;margin-top:-6px;font-weight:600}.svc .big small{font:600 17px Figtree,sans-serif}
 .svc .btn{background:var(--dark);color:#fff}
 .plan{margin-top:22px;padding:clamp(20px,3vw,32px);border-radius:18px;background:var(--soft)}
 .ph1{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;margin-bottom:18px}.ph1 h3{font-size:25px}
@@ -123,7 +123,7 @@ header .btn{min-height:44px;padding:8px 18px;font-size:16px}
       <img class="pic" src="clase.jpg" alt="Nuestro instructor surfeando una ola" data-en-alt="Our instructor surfing a wave">
       <div class="tx"><h3 data-en="Surf lessons">Clases de surf</h3>
       <p data-en="An hour and a half with an instructor from our family, surfboard included. For beginners and advanced surfers.">Hora y media con un instructor de la familia, con la tabla incluida. Para principiantes y avanzados.</p>
-      <div class="big">$80 <small data-en="per person">por persona</small></div><button class="btn" type="button" data-add="0"></button></div>
+      <div class="big">$75–100 <small data-en="per person">por persona</small></div><p class="dep" data-en="Depends on the type of lesson and the time.">Depende del tipo de clase y de la hora.</p><button class="btn" type="button" data-add="0"></button></div>
     </article>
     <article class="b">
       <img class="pic" src="tablas-atardecer.jpg" loading="lazy" alt="Tablas de surf paradas en la arena al atardecer" data-en-alt="Surfboards standing on the sand at sunset">
@@ -344,6 +344,9 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betwee
       <div><label class="f" for="fecha" data-en="Date">Fecha</label><input id="fecha" type="date"><div class="lab"><button class="chip" type="button" data-d="0" data-en="Today">Hoy</button><button class="chip" type="button" data-d="1" data-en="Tomorrow">Mañana</button></div></div>
       <div><label class="f" for="gente" data-en="People">Personas</label><input id="gente" type="number" min="1" max="30" inputmode="numeric" value="1"></div>
       <div class="w fit" id="fit" hidden><span id="fitT"></span><button class="chip" type="button" id="fitB"></button></div>
+      <div class="w" role="group" aria-labelledby="horaL"><span class="f" id="horaL" style="font-weight:700;display:block" data-en="What time suits you?">¿A qué hora te gustaría?</span>
+        <div class="chips" id="horas" style="margin:8px 0"><button class="chip" type="button" data-h="0" data-en="Morning">En la mañana</button><button class="chip" type="button" data-h="1" data-en="Midday">Al mediodía</button><button class="chip" type="button" data-h="2" data-en="Afternoon">En la tarde</button></div>
+        <p style="font-size:15px" data-en="The lesson price depends on the type and the time. We confirm the exact price on WhatsApp before you pay.">El precio de la clase depende del tipo y de la hora. Te confirmamos el precio exacto por WhatsApp antes de que pagues.</p></div>
       <div class="w" role="group" aria-labelledby="payL"><span class="f" id="payL" style="font-weight:700;display:block" data-en="How would you pay the 20%?">¿Cómo pagarías el 20 %?</span>
         <div class="chips" id="pays" style="margin:8px 0"><button class="chip" type="button" data-p="0">SINPE Móvil</button><button class="chip" type="button" data-p="1" data-en="Bank transfer">Transferencia bancaria</button><button class="chip" type="button" data-p="2">PayPal</button><button class="chip" type="button" data-p="3" data-en="Cash">Efectivo</button></div>
         <p style="font-size:15px" data-en="We send you the payment details on WhatsApp once your date is confirmed. For cash, we agree where to meet.">Te pasamos los datos por WhatsApp cuando tu fecha esté confirmada. Si es en efectivo, acordamos dónde vernos.</p></div>
@@ -394,7 +397,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betwee
    Para agregar una foto: súbela al repositorio y copia una línea de FOTOS.
    zona: 'waves' (olas), 'sunset' (atardeceres) o 'team' (instructores). pos: qué parte se ve en el recuadro. */
 const PHONE='50686691276';
-const PRECIOS=[[80,80],[15,20],[85,85]]; // [desde, hasta]: clase, tabla por día, ATV por día
+const PRECIOS=[[75,100],[15,20],[85,85]]; // [desde, hasta]: clase, tabla por día, ATV por día
 // Instructores. Cuando tengas la foto de cara de uno, súbela y pon el archivo en foto (cara), grande (tarjeta) y abre (la de FOTOS).
 const EQUIPO=[{nombre:'Jesús',foto:'jesus-cara.jpg',grande:'instructor-cerca.jpg',abre:'instructor.jpg',pos:'50% 20%'},{nombre:'Armando',foto:'armando-cara.jpg',grande:'armando.jpg',abre:'armando.jpg',pos:'40% 60%'},{nombre:'Santiago',foto:''}];
 const ADELANTO=.20; // parte que se paga para reservar
@@ -423,7 +426,7 @@ const GOOGLE='https://www.google.com/maps/search/?api=1&query=9.6660056,-85.1873
 const $=i=>document.getElementById(i), all=q=>[...document.querySelectorAll(q)], F=['nombre','fecha','gente','nota','rn','rt'];
 const tr=all('[data-en]').map(e=>[e,e.textContent]), alts=all('[data-en-alt]').map(e=>[e,e.alt]);
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}, save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
-let lang='es', q=[0,0,0], zone='all', mood=-1, pay=-1, lvl=-1, who=-1, likes=load('hms-likes',[]), cur=0, list=FOTOS, shown=[];
+let lang='es', q=[0,0,0], zone='all', mood=-1, pay=-1, hora=-1, lvl=-1, who=-1, likes=load('hms-likes',[]), cur=0, list=FOTOS, shown=[];
 const TEAM=FOTOS.filter(f=>f.zona==='team');
 const T=(es,en)=>lang==='en'?en:es;
 function team(){const f=EQUIPO[who]?.grande?EQUIPO[who]:EQUIPO[0], im=$('face').firstChild;
@@ -456,7 +459,7 @@ function write(){
   const d=f?new Date(f+'T12:00').toLocaleDateString(T('es-CR','en-US'),{weekday:'long',day:'numeric',month:'long'}):T('por confirmar','to be confirmed');
   const t=[T('¡Hola','Hi')+(n?T(', soy ',", I'm ")+n:'')+'!',
     ...(items.length?[T('Quiero reservar:',"I'd like to book:"),...items,T('Total estimado: ','Estimated total: ')+sum,T('Adelanto para reservar (20 %): ','Deposit to book (20%): ')+dep,T('Resto al llegar: ','Rest on arrival: ')+rest,pay<0?'':T('Pago el adelanto por: ',"I'll pay the deposit by: ")+T(['SINPE Móvil','transferencia bancaria','PayPal','efectivo, paso a dejarlo'],['SINPE Móvil','bank transfer','PayPal','cash, I will drop it off'])[pay]]:[T('Quiero información para un día en Playa Hermosa.',"I'd like info for a day in Playa Hermosa.")]),
-    T('Fecha: ','Date: ')+d, g?T('Personas: ','People: ')+g:'', $('nota').value.trim(), items.length?T('Entiendo que el adelanto no se devuelve si cancelo o no llego.',"I understand the deposit is non-refundable if I cancel or don't show up."):''].filter(Boolean).join('\n');
+    T('Fecha: ','Date: ')+d, hora<0?'':T('Hora: ','Time: ')+T(['en la mañana','al mediodía','en la tarde'],['morning','midday','afternoon'])[hora], g?T('Personas: ','People: ')+g:'', $('nota').value.trim(), items.length?T('Entiendo que el adelanto no se devuelve si cancelo o no llego.',"I understand the deposit is non-refundable if I cancel or don't show up."):''].filter(Boolean).join('\n');
   const G=Math.min(20,+g||0), short=q[0]>0&&G>q[0]; $('fit').hidden=!short;
   if(short){$('fitT').textContent=T(`Son ${G} personas y ${q[0]} ${N[0][q[0]>1?1:0]}. La clase es por persona.`,`${G} people and ${q[0]} ${N[0][q[0]>1?1:0]}. Lessons are per person.`);$('fitB').textContent=T(`Poner ${G} clases`,`Make it ${G} lessons`)}
   $('out').textContent=t; $('wa').href=wa(t); $('total').textContent=sum; $('dep').textContent=dep; $('rest').textContent=rest; $('split').hidden=!lo;
@@ -466,6 +469,7 @@ function write(){
   const M=T(['Empieza con una clase: 30 minutos en la arena y 1 hora en el agua, con tabla incluida.','Llévate una tabla por el día y surfea a tu gusto.','Un ATV por el día y la costa es tuya.','Clase en la mañana, tabla para practicar y ATV para recorrer.'],
     ['Start with a lesson: 30 minutes on the sand and 1 hour in the water, board included.','Take a board for the day and surf your own way.','An ATV for the day and the coast is yours.','A lesson in the morning, a board to practise and an ATV to explore.']);
   all('[data-m]').forEach((b,i)=>b.setAttribute('aria-pressed',i===mood));
+  all('[data-h]').forEach((b,i)=>b.setAttribute('aria-pressed',i===hora));
   all('[data-p]').forEach((b,i)=>b.setAttribute('aria-pressed',i===pay));
   $('pick').textContent=mood<0?'':M[mood]+' Total: '+sum+'.';
   dock();
@@ -481,6 +485,7 @@ all('[data-d]').forEach(b=>b.addEventListener('click',()=>{const d=new Date();d.
 $('team').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;const i=+b.dataset.w;who=who===i?-1:i;if(who>=0&&!q[0])add(0);team();write();$('team').children[i].focus({preventScroll:true})});
 $('fitB').onclick=()=>{q[0]=Math.min(20,+$('gente').value||1);mood=-1;write();$('gente').focus()};
 $('lvls').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(b){lvl=+b.dataset.l;lesson();write()}});
+$('horas').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(b){hora=hora===+b.dataset.h?-1:+b.dataset.h;write()}});
 $('pays').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b){pay=pay===+b.dataset.p?-1:+b.dataset.p;write()}});
 $('form').addEventListener('input',write); $('form').addEventListener('submit',e=>e.preventDefault());
 $('fecha').min=iso(new Date());
@@ -585,8 +590,8 @@ function setLang(l){
 }
 $('lang').addEventListener('click',()=>{setLang(T('en','es'));save('hms-lang',lang)});
 const hot=window.claude?.hot;
-hot?.snapshot?.(()=>({q,zone,mood,pay,lvl,who,stars,v:F.map(i=>$(i).value)}));
-const start=d=>{if(d?.v)F.forEach((i,k)=>$(i).value=d.v[k]??$(i).value);stars=d?.stars||0;if(d?.q){q=d.q;zone=d.zone;mood=d.mood;pay=d.pay??-1;lvl=d.lvl??-1;who=d.who??-1}
+hot?.snapshot?.(()=>({q,zone,mood,pay,hora,lvl,who,stars,v:F.map(i=>$(i).value)}));
+const start=d=>{if(d?.v)F.forEach((i,k)=>$(i).value=d.v[k]??$(i).value);stars=d?.stars||0;if(d?.q){q=d.q;zone=d.zone;mood=d.mood;pay=d.pay??-1;hora=d.hora??-1;lvl=d.lvl??-1;who=d.who??-1}
   const sv=load('hms-lang',null);setLang(sv||(/^es/i.test(navigator.language)?'es':'en'))};
 hot?.ready?hot.ready(start):start(hot?.data);
 }
