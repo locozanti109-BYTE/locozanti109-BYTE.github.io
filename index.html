@@ -120,7 +120,7 @@ header .btn{min-height:44px;padding:8px 18px;font-size:16px}
   <p id="pick" aria-live="polite"></p>
   <div class="svc">
     <article class="a">
-      <img class="pic" src="clase.jpg" alt="Nuestro instructor surfeando una ola" data-en-alt="Our instructor surfing a wave">
+      <img class="pic" src="clase.jpg" alt="Instructor y alumna caminando al agua con sus tablas" data-en-alt="Instructor and student walking to the water with their boards">
       <div class="tx"><h3 data-en="Surf lessons">Clases de surf</h3>
       <p data-en="An hour and a half with an instructor from our family, surfboard included. For beginners and advanced surfers.">Hora y media con un instructor de la familia, con la tabla incluida. Para principiantes y avanzados.</p>
       <div class="big">$75–100 <small data-en="per person">por persona</small></div><p class="dep" data-en="Depends on the type of lesson and the time.">Depende del tipo de clase y de la hora.</p><button class="btn" type="button" data-add="0"></button></div>
@@ -198,6 +198,7 @@ dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
   <h2 data-en="Come see Playa Hermosa">Asómate a Playa Hermosa</h2>
   <div class="chips" role="tablist" id="tabs">
     <button class="chip" role="tab" type="button" data-z="all" data-en="Everything">Todas</button>
+    <button class="chip" role="tab" type="button" data-z="lessons" data-en="Lessons">Clases</button>
     <button class="chip" role="tab" type="button" data-z="waves" data-en="Waves">Olas</button>
     <button class="chip" role="tab" type="button" data-z="sunset" data-en="Sunsets">Atardeceres</button>
     <button class="chip" role="tab" type="button" data-z="team" data-en="Instructors">Instructores</button>
@@ -395,7 +396,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betwee
 {
 /* ===== LO QUE PUEDES EDITAR =====
    Para agregar una foto: súbela al repositorio y copia una línea de FOTOS.
-   zona: 'waves' (olas), 'sunset' (atardeceres) o 'team' (instructores). pos: qué parte se ve en el recuadro. */
+   zona: 'lessons' (clases), 'waves' (olas), 'sunset' (atardeceres) o 'team' (instructores). pos: qué parte se ve en el recuadro. */
 const PHONE='50686691276';
 const PRECIOS=[[75,100],[15,20],[85,85]]; // [desde, hasta]: clase, tabla por día, ATV por día
 // Instructores. Cuando tengas la foto de cara de uno, súbela y pon el archivo en foto (cara), grande (tarjeta) y abre (la de FOTOS).
@@ -405,14 +406,17 @@ const FOTOS=[
   {src:'instructor.jpg',zona:'team',es:'Jesús saliendo del agua',en:'Jesús coming out of the water'}, // la primera de 'team' sale en la tarjeta del instructor
   {src:'surf-air.jpg',zona:'waves',es:'Volando sobre la ola',en:'Flying above the wave',pos:'46% 50%'},
   {src:'atardecer-tablas.jpg',zona:'sunset',es:'Tablas listas al atardecer',en:'Boards ready at sunset',pos:'50% 88%'},
+  {src:'clase-en-la-playa.jpg',zona:'lessons',es:'Directo a su clase',en:'Off to the lesson',pos:'48% 60%'},
   {src:'surf-barrel2.jpg',zona:'waves',es:'Dentro del tubo',en:'Inside the barrel',pos:'62% 75%'},
   {src:'atardecer-playa.jpg',zona:'sunset',es:'Todos vienen a verlo',en:'Everyone comes to watch',pos:'50% 88%'},
+  {src:'entrando-al-agua.jpg',zona:'lessons',es:'Mirando dónde rompe la ola',en:'Reading the waves first',pos:'32% 40%'},
   {src:'tablas-arboles.jpg',zona:'boards',es:'Nuestras tablas, a la sombra',en:'Our boards in the shade',pos:'40% 45%'},
   {src:'surf-wave.jpg',zona:'waves',es:'Un giro con público',en:'A turn with a crowd',pos:'46% 60%'},
   {src:'surf-cutback.jpg',zona:'waves',es:'Abanico de agua',en:'Throwing spray',pos:'62% 60%'},
   {src:'atardecer-rosa.jpg',zona:'sunset',es:'La última ola del día',en:'Last wave of the day',pos:'50% 68%'},
   {src:'armando.jpg',zona:'team',es:'Armando en el tubo',en:'Armando in the barrel',pos:'40% 60%'},
   {src:'instructor-surf.jpg',zona:'team',es:'Un día en la oficina',en:'A day at the office',pos:'25% 60%'},
+  {src:'playa-en-calma.jpg',zona:'beach',es:'La playa en calma',en:'A quiet beach',pos:'30% 80%'},
   {src:'surf-barrel.jpg',zona:'waves',es:'Tubo en día gris',en:'Grey day barrel',pos:'62% 65%'},
   {src:'surf-espuma.jpg',zona:'waves',es:'Entre la espuma',en:'In the whitewater',pos:'40% 75%'},
 ];
@@ -499,7 +503,7 @@ function gallery(){
     +(shown.length&&(zone==='all'||zone==='waves')?`<a class="tile you last" style="--d:${free};--m:${free%2?1:2}" target="_blank" rel="noopener" href="${wa(T('¡Hola! Les mando mi foto en Playa Hermosa. Pueden ponerla en su página.','Hi! Here is my photo from Playa Hermosa. You can use it on your site.'))}">${T('¿Surfeaste con nosotros?<br>Mándanos tu foto →','Surfed with us?<br>Send us your photo →')}</a>`:'');
   $('grid').hidden=!shown.length;
   $('sunBox').hidden=!(zone==='all'||zone==='sunset'); $('insBox').hidden=!(zone==='all'||zone==='team');
-  $('pair').hidden=zone==='waves'; $('pair').classList.toggle('one',zone!=='all');
+  $('pair').hidden=!['all','sunset','team'].includes(zone); $('pair').classList.toggle('one',zone!=='all');
   all('[data-z]').forEach(b=>b.setAttribute('aria-selected',b.dataset.z===zone));
   const A=T(['Nunca he surfeado, ¿puedo aprender?','¿Los niños pueden tomar clases?','¿A qué hora están mejor las olas?'],["I've never surfed. Can I learn?",'Can kids take lessons?','What time are the waves best?']);
   $('asks').innerHTML=A.map(a=>`<a target="_blank" rel="noopener" href="${wa(T('¡Hola! ','Hi! ')+a)}">${a}</a>`).join('');
