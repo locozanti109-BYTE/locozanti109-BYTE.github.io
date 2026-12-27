@@ -400,16 +400,16 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betwee
 const PHONE='50686691276';
 const PRECIOS=[[75,100],[15,20],[85,85]]; // [desde, hasta]: clase, tabla por día, ATV por día
 // Instructores. Cuando tengas la foto de cara de uno, súbela y pon el archivo en foto (cara), grande (tarjeta) y abre (la de FOTOS).
-const EQUIPO=[{nombre:'Jesús',foto:'jesus-cara.jpg',grande:'instructor-cerca.jpg',abre:'instructor.jpg',pos:'50% 20%'},{nombre:'Armando',foto:'armando-cara.jpg',grande:'armando.jpg',abre:'armando.jpg',pos:'40% 60%'},{nombre:'Santiago',foto:''},{nombre:'Gero',foto:''},{nombre:'Joseph',apellido:'',foto:''}];
+const EQUIPO=[{nombre:'Jesús',foto:'jesus-cara.jpg',grande:'instructor-cerca.jpg',abre:'instructor.jpg',pos:'50% 20%'},{nombre:'Armando',foto:'armando-cara.jpg',grande:'armando.jpg',abre:'armando.jpg',pos:'40% 60%'},{nombre:'Santiago',foto:''},{nombre:'Gero',foto:'gero-cara.jpg',grande:'gero.jpg',abre:'clase-en-la-playa.jpg',pos:'30% 15%'},{nombre:'Joseph',apellido:'',foto:''}];
 const ADELANTO=.20; // parte que se paga para reservar
 const FOTOS=[
   {src:'instructor.jpg',zona:'team',es:'Jesús saliendo del agua',en:'Jesús coming out of the water'}, // la primera de 'team' sale en la tarjeta del instructor
   {src:'surf-air.jpg',zona:'waves',es:'Volando sobre la ola',en:'Flying above the wave',pos:'46% 50%'},
   {src:'atardecer-tablas.jpg',zona:'sunset',es:'Tablas listas al atardecer',en:'Boards ready at sunset',pos:'50% 88%'},
-  {src:'clase-en-la-playa.jpg',zona:'lessons',es:'Directo a su clase',en:'Off to the lesson',pos:'48% 60%'},
+  {src:'clase-en-la-playa.jpg',zona:'lessons',es:'Gero, directo a la clase',en:'Gero, off to a lesson',pos:'48% 60%'},
   {src:'surf-barrel2.jpg',zona:'waves',es:'Dentro del tubo',en:'Inside the barrel',pos:'62% 75%'},
   {src:'atardecer-playa.jpg',zona:'sunset',es:'Todos vienen a verlo',en:'Everyone comes to watch',pos:'50% 88%'},
-  {src:'entrando-al-agua.jpg',zona:'lessons',es:'Mirando dónde rompe la ola',en:'Reading the waves first',pos:'32% 40%'},
+  {src:'entrando-al-agua.jpg',zona:'lessons',es:'Gero enseña a leer las olas',en:'Gero reading the waves',pos:'32% 40%'},
   {src:'tablas-arboles.jpg',zona:'boards',es:'Nuestras tablas, a la sombra',en:'Our boards in the shade',pos:'40% 45%'},
   {src:'surf-wave.jpg',zona:'waves',es:'Un giro con público',en:'A turn with a crowd',pos:'46% 60%'},
   {src:'surf-cutback.jpg',zona:'waves',es:'Abanico de agua',en:'Throwing spray',pos:'62% 60%'},
@@ -517,7 +517,7 @@ let z=false,x=0,y=0,down=null;
 const place=()=>{$('view').classList.toggle('z',z);$('big').style.transform=z?`translate(${x}px,${y}px) scale(2.4)`:''};
 function show(i){cur=(i+list.length)%list.length;const f=list[cur];z=false;x=y=0;place();$('big').src=f.src;$('big').alt=f[lang];$('cap').textContent=f[lang]+'  '+(cur+1)+'/'+list.length;$('like').setAttribute('aria-pressed',likes.includes(f.src))}
 $('grid').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b){list=shown;show(+b.dataset.i);$('lb').showModal()}});
-$('face').onclick=()=>{list=TEAM;const f=EQUIPO[who]?.abre||EQUIPO[0].abre;show(Math.max(0,TEAM.findIndex(t=>t.src===f)));$('lb').showModal()};
+$('face').onclick=()=>{const f=EQUIPO[who]?.abre||EQUIPO[0].abre;list=TEAM.some(t=>t.src===f)?TEAM:FOTOS;show(Math.max(0,list.findIndex(t=>t.src===f)));$('lb').showModal()};
 $('prev').onclick=()=>show(cur-1); $('next').onclick=()=>show(cur+1); $('close').onclick=()=>$('lb').close();
 $('lb').addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
 $('like').onclick=()=>{const s=list[cur].src;likes=likes.includes(s)?likes.filter(k=>k!==s):[...likes,s];save('hms-likes',likes);$('like').setAttribute('aria-pressed',likes.includes(s));gallery()};
