@@ -32,6 +32,7 @@ a{color:inherit}
 .btn:hover{filter:brightness(1.07)}
 :focus-visible{outline:3px solid var(--coral);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+#grid>:nth-child(5):last-child{grid-column:1/-1}
 </style>
 </head>
 <body>
@@ -400,7 +401,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betwee
 const PHONE='50686691276';
 const PRECIOS=[[75,100],[15,20],[85,85]]; // [desde, hasta]: clase, tabla por día, ATV por día
 // Instructores. Cuando tengas la foto de cara de uno, súbela y pon el archivo en foto (cara), grande (tarjeta) y abre (la de FOTOS).
-const EQUIPO=[{nombre:'Jesús',foto:'jesus-cara.jpg',grande:'instructor-cerca.jpg',abre:'instructor.jpg',pos:'50% 20%'},{nombre:'Armando',foto:'armando-cara.jpg',grande:'armando.jpg',abre:'armando.jpg',pos:'40% 60%'},{nombre:'Santiago',foto:''},{nombre:'Gero',foto:'gero-cara.jpg',grande:'gero.jpg',abre:'clase-en-la-playa.jpg',pos:'30% 15%'},{nombre:'Joseph',apellido:'',foto:''}];
+const EQUIPO=[{nombre:'Jesús',foto:'jesus-cara.jpg',grande:'instructor-cerca.jpg',abre:'instructor.jpg',pos:'50% 20%'},{nombre:'Armando',foto:'armando-cara.jpg',grande:'armando.jpg',abre:'armando.jpg',pos:'40% 60%'},{nombre:'Santiago',foto:'santiago-cara.jpg',grande:'santiago.jpg',abre:'santiago.jpg',pos:'50% 30%'},{nombre:'Gero',foto:'gero-cara.jpg',grande:'gero.jpg',abre:'clase-en-la-playa.jpg',pos:'30% 15%'},{nombre:'Joseph',apellido:'',foto:''}];
 const ADELANTO=.20; // parte que se paga para reservar
 const FOTOS=[
   {src:'instructor.jpg',zona:'team',es:'Jesús saliendo del agua',en:'Jesús coming out of the water'}, // la primera de 'team' sale en la tarjeta del instructor
@@ -413,9 +414,11 @@ const FOTOS=[
   {src:'tablas-arboles.jpg',zona:'boards',es:'Nuestras tablas, a la sombra',en:'Our boards in the shade',pos:'40% 45%'},
   {src:'surf-wave.jpg',zona:'waves',es:'Un giro con público',en:'A turn with a crowd',pos:'46% 60%'},
   {src:'surf-cutback.jpg',zona:'waves',es:'Abanico de agua',en:'Throwing spray',pos:'62% 60%'},
+  {src:'atardecer-dorado.jpg',zona:'sunset',es:'El sol toca el mar',en:'The sun meets the sea',pos:'50% 50%'},
   {src:'atardecer-rosa.jpg',zona:'sunset',es:'La última ola del día',en:'Last wave of the day',pos:'50% 68%'},
   {src:'armando.jpg',zona:'team',es:'Armando en el tubo',en:'Armando in the barrel',pos:'40% 60%'},
   {src:'gero-ola.jpg',zona:'team',es:'Gero matándola',en:'Gero ripping',pos:'72% 55%'},
+  {src:'santiago.jpg',zona:'team',es:'Santiago trae las tablas',en:'Santiago brings the boards',pos:'60% 50%'},
   {src:'jesus-ola.jpg',zona:'team',es:'Jesús y la ola que viene',en:'Jesús and the next wave',pos:'50% 60%'},
   {src:'instructor-surf.jpg',zona:'team',es:'Un día en la oficina',en:'A day at the office',pos:'25% 60%'},
   {src:'playa-en-calma.jpg',zona:'beach',es:'La playa en calma',en:'A quiet beach',pos:'30% 80%'},
